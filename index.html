@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riff Theory: learn guitar, step by step</title>
+<meta name="description" content="Riff Theory teaches guitar in short lessons. It shows you where your fingers go and what to play, and you play it on your real guitar. Coming to iPhone and Android.">
+<link rel="canonical" href="https://riff.byteapps.com/">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="theme-color" content="#17100c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://riff.byteapps.com/">
+<meta property="og:title" content="Riff Theory: learn guitar, step by step">
+<meta property="og:description" content="Short lessons that show you exactly what to play, on your real guitar.">
+<meta property="og:image" content="https://riff.byteapps.com/img/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Riff Theory. Picky, a smiling red guitar pick, by a lake at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+/* The app's own colours: walnut, brass and ivory at night, the same shop in daylight. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f5eada,#17100c);--deep:light-dark(#ecdcc0,#21150e);--panel:light-dark(#fff8ec,#2b1c13);
+  --ink:light-dark(#2c1a10,#f8edd9);--soft:light-dark(#654c35,#c9b296);--line:light-dark(#dcc49c,#4a3323);
+  --link:light-dark(#85520e,#f3cf7f);
+  --brass:linear-gradient(#f0c66e,#d9a441 55%,#c48e30);--edge:#8a5a1e;--on-brass:#2a1905;
+  --title:Caprasimo,Georgia,serif
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--link);font-weight:700}
+a[href^=mailto]{white-space:nowrap}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.6vw,68px);line-height:1.03}
+h2{font-size:clamp(31px,3.9vw,46px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:62ch;text-wrap:pretty}
+.band{padding:clamp(52px,7vw,96px) max(5vw,20px)}
+.in{max-width:1160px;margin:auto}
+.deep{background:var(--deep)}
+.lead{font-size:20px;color:var(--soft);max-width:56ch;margin-bottom:32px}
+:focus-visible{outline:3px solid #ef6a52;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:#17100c;color:#f3cf7f;padding:12px 16px;border-radius:8px}
+
+button,.btn{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:52px;padding:0 24px;border:0;border-radius:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--brass);color:var(--on-brass);box-shadow:0 4px 0 var(--edge),0 8px 18px rgb(0 0 0/.25)}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+
+/* Phones, in the brass frame the store pictures use. */
+.phone{padding:5px;border-radius:13.4%/6.4%;background:linear-gradient(135deg,#f3cf7f,#b9822f 30%,#7c4f18 65%,#d9a441);box-shadow:0 18px 44px rgb(0 0 0/.4)}
+.phone img{width:100%;border-radius:12%/5.6%;border:3px solid #0e0906;background:#0e0906}
+
+/* First screen: the lake where the course starts. The same evening in both themes. */
+.top{position:relative;isolation:isolate;overflow:hidden;color:#f8edd9;background:#3a2434;padding-top:16px;padding-bottom:0}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(23 16 12/.84),rgb(23 16 12/.76) 26%,rgb(23 16 12/.68) 44%,rgb(23 16 12/.4) 60%,rgb(23 16 12/0) 76%),linear-gradient(rgb(23 16 12/.5),rgb(23 16 12/0) 20%)}
+.lake{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px}
+nav a{color:#f8edd9;text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+nav .name{white-space:nowrap;font:400 24px/1 var(--title);margin-right:auto;display:flex;align-items:center;gap:12px}
+nav img{width:42px;flex:none;border-radius:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,27vw,330px);gap:clamp(24px,6vw,90px);align-items:center;padding-top:clamp(28px,4vw,48px)}
+.hero p{font-size:21px;margin:20px 0 26px;max-width:33em}
+.hero .when{font-size:17px;font-weight:700;margin:26px 0 0}
+.show{position:relative;align-self:end;height:clamp(480px,47vw,590px)}
+.show .picky{position:absolute;width:46%;left:-31%;bottom:26px;filter:drop-shadow(0 8px 10px rgb(0 0 0/.4))}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.acts a:last-child:not(.btn){color:#f3cf7f}
+
+/* A chord to try */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(28px,6vw,90px);align-items:center}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:440px;margin:0 0 22px;padding:0;border:0}
+.picks button{padding:0;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line);font:400 22px/1 var(--title)}
+.picks button[aria-pressed=true]{background:var(--brass);color:var(--on-brass);box-shadow:0 4px 0 var(--edge)}
+#how-to{min-height:5em}
+#song-now{font-weight:700;min-height:1.6em;margin:16px 0 0;color:var(--link)}
+.board{background:linear-gradient(#342217,#25170f);border:2px solid #b9822f;border-radius:26px;box-shadow:0 14px 34px rgb(0 0 0/.35);padding:14px 10px 6px;color:#f8edd9}
+.board svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.str{cursor:pointer;outline-offset:-2px}
+.str line{transition:stroke .15s}
+.str.on line:first-of-type{stroke:#fff1c9}
+.str.on line{animation:buzz .35s linear}
+@keyframes buzz{20%{transform:translateX(1.8px)}40%{transform:translateX(-1.6px)}60%{transform:translateX(1.1px)}80%{transform:translateX(-.7px)}}
+
+/* Four parts of a lesson, the road, the guitars: rows on a computer, swipe rows on a phone. */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(18px,2.6vw,34px);list-style:none;margin:0;padding:0}
+.steps .phone{margin-bottom:20px}
+.steps p,.road p{color:var(--soft);margin:0}
+.road li{position:relative;border-radius:22px;overflow:hidden;min-height:470px;display:flex;background:#17100c;box-shadow:0 0 0 2px #b9822f,0 14px 30px rgb(0 0 0/.3)}
+.road img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.road div{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#f8edd9;background:linear-gradient(rgb(23 16 12/0) 38%,rgb(23 16 12/.88) 66%,rgb(23 16 12/.96))}
+.road p{color:#ecdcc0}
+.road small{display:block;font-size:16px;font-weight:700;color:#f3cf7f;margin-top:8px}
+
+.tools{display:grid;grid-template-columns:clamp(230px,25vw,290px) minmax(0,1fr);gap:clamp(28px,7vw,100px);align-items:center}
+.tools dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(22px,4vw,54px);margin:0}
+dt{font:400 22px/1.15 var(--title);margin-bottom:5px}dd{margin:0;color:var(--soft)}
+
+.wall{background:linear-gradient(#3a2618,#24170f 60%,#17100c);color:#f8edd9;overflow:hidden}
+.wall .lead{color:#d9c5a8}
+.guitars{gap:6px}
+.guitars li{text-align:center;font-weight:800;font-size:16px;line-height:1.25}
+.guitars img{width:100%;max-width:130px;margin:0 auto 12px;filter:drop-shadow(0 10px 8px rgb(0 0 0/.45))}
+.guitars small{display:block;font-size:15px;font-weight:600;color:#d9c5a8}
+
+.faq{columns:2;column-gap:clamp(28px,6vw,80px)}
+.faq div{break-inside:avoid;padding-bottom:26px}.faq p{margin:0;color:var(--soft)}
+.end{background:#17100c;color:#f8edd9;text-align:center;padding-bottom:28px}
+.end .stage{position:relative;max-width:420px;margin:0 auto 26px}
+.end .stage>img:first-child{width:100%;border-radius:24px}
+.end .stage>img:last-child{position:absolute;width:38%;left:31%;bottom:15%}
+.end p{margin-inline:auto;color:#d9c5a8}.end a{color:#f3cf7f}
+footer{border-top:1px solid #4a3323;margin-top:52px;padding-top:22px;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}
+footer a{padding:8px 0}footer p{flex-basis:100%;max-width:none;font-size:15px;margin:10px 0 0}
+
+@media(max-width:860px){
+  .try,.tools{grid-template-columns:minmax(0,1fr)}
+  .board{width:100%;max-width:430px;justify-self:center}
+  .tools>.phone{width:270px;justify-self:center}
+  .swipe{margin-inline:calc(-1*max(5vw,20px));padding:6px max(5vw,20px) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);grid-auto-columns:min(74vw,290px)}
+  .swipe>li{scroll-snap-align:start}
+  .guitars.swipe{grid-auto-columns:112px;gap:10px}
+  .faq{columns:1}
+}
+@media(max-width:700px){
+  body{font-size:17px}
+  nav a:not(.name){display:none}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:26px}
+  .hero p{font-size:19px;margin:16px 0 22px}
+  .top::before{background:linear-gradient(rgb(23 16 12/.68),rgb(23 16 12/.76) 54%,rgb(23 16 12/.4) 68%,rgb(23 16 12/0) 84%)}
+  .lake{object-position:70% 50%}
+  .show{width:min(66vw,270px);height:min(98vw,400px);margin:4px 0 0 auto}
+  .show .picky{width:52%;left:-44%}
+  .tools dl{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.str.on line{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top band">
+  <img class="lake" src="img/lake.webp" width="1170" height="900" alt="">
+  <div class="in">
+    <nav aria-label="Main">
+      <a class="name" href="#"><img src="img/icon-192.png" alt="" width="192" height="192">Riff Theory</a>
+      <a href="#try">Try a chord</a><a href="#lesson">A lesson</a><a href="#road">The course</a><a href="#questions">Questions</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Play your first whole song on guitar</h1>
+        <p>Riff Theory shows you where your fingers go and what to play, one short lesson at a time. You play it on your real guitar, and Picky the guitar pick cheers you on.</p>
+        <div class="acts"><a class="btn" href="#try">Try a chord</a><a href="#lesson">See how a lesson works</a></div>
+        <p class="when">Coming to iPhone and Android. Both apps are being tested now.</p>
+      </div>
+      <div class="show">
+        <div class="phone"><img src="img/screen-map.webp" width="660" height="1434" alt="The lesson map in Riff Theory: a winding guitar neck through a forest, with the next lesson, C and G, ready to start."></div>
+        <img class="picky" src="img/picky-wave.webp" width="300" height="330" alt="Picky, a smiling red guitar pick, waving">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="band" id="try"><div class="in try">
+  <div>
+    <h2>Try a chord</h2>
+    <p class="lead">These five open a lot of songs. Pick one and strum it, or tap a single string. The sounds are the guitar recordings from the app.</p>
+    <div class="picks" id="picks" role="group" aria-label="Chord"></div>
+    <p id="how-to" aria-live="polite"></p>
+    <div class="acts"><button id="strum" type="button">Strum it</button><button id="song" type="button">Play half a verse</button></div>
+    <p id="song-now" role="status"></p>
+  </div>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="band deep" id="lesson"><div class="in">
+  <h2>How a lesson works</h2>
+  <p class="lead">Lessons take 10 to 25 minutes, and you play them on your own guitar.</p>
+  <ol class="row steps swipe" tabindex="0" aria-label="The four parts of a lesson">
+    <li><div class="phone"><img loading="lazy" src="img/screen-learn.webp" width="660" height="1434" alt="A lesson page: two hands on a guitar show a hammer-on, with buttons to play it slow or at normal speed."></div><h3>See it</h3><p>A few short pages with pictures show you the new thing. Slow it down when you need to.</p></li>
+    <li><div class="phone"><img loading="lazy" src="img/screen-practice.webp" width="660" height="1434" alt="A practice step: change between E minor and A minor every four clicks, with two chord charts and a metronome at 70 beats per minute."></div><h3>Play it</h3><p>Warm up, then practice one step at a time. Each step says exactly what to play.</p></li>
+    <li><div class="phone"><img loading="lazy" src="img/screen-done.webp" width="660" height="1434" alt="Lesson complete: Picky on a small stage, with 15 minutes, a 6 day streak and 10 lessons."></div><h3>Say how it went</h3><p>Tell Picky “Got it”, “Almost” or “Not yet”. The hard parts come back until you have them.</p></li>
+    <li><div class="phone"><img loading="lazy" src="img/screen-quiz.webp" width="660" height="1434" alt="A quiz question about guitar tab, answered correctly."></div><h3>Make it stick</h3><p>Quick quizzes bring back what you learned. A short test at the end of each unit opens the next.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="road"><div class="in">
+  <h2>One road, 70 lessons</h2>
+  <p class="lead">The whole course is a guitar neck you travel along, from a lake at sunset to a concert at sunrise. Already play? Start at your level.</p>
+  <ol class="row road swipe" tabindex="0" aria-label="The three levels">
+    <li><img loading="lazy" src="img/road-forest.webp" width="760" height="1039" alt=""><div><h3>Beginner</h3><p>Hold the guitar, tune it, read tabs, and play your first chords in time.</p><small>22 lessons, ending with all of Amazing Grace</small></div></li>
+    <li><img loading="lazy" src="img/road-town.webp" width="760" height="1039" alt=""><div><h3>Intermediate</h3><p>Scales, keys and more chords: why songs sound the way they do.</p><small>28 lessons, ending with the blues</small></div></li>
+    <li><img loading="lazy" src="img/road-concert.webp" width="760" height="1039" alt=""><div><h3>Advanced</h3><p>The whole neck, jazzy chords and the sounds behind different styles.</p><small>20 lessons, ending with When the Saints Go Marching In, solo and all</small></div></li>
+  </ol>
+</div></section>
+
+<section class="band deep" id="tools"><div class="in tools">
+  <div class="phone"><img loading="lazy" src="img/screen-tuner.webp" width="660" height="1434" alt="The tuner: a brass dial shows that the A string is in tune, above a picture of the guitar's headstock."></div>
+  <div>
+    <h2>Everything you need to practice</h2>
+    <p class="lead">It’s all in the app, next to the lessons.</p>
+    <dl>
+      <div><dt>Tuner</dt><dd>It listens to your guitar and helps you match each string. The sound stays on your phone.</dd></div>
+      <div><dt>Metronome</dt><dd>It clicks in the lessons that need a beat, at the speed you set.</dd></div>
+      <div><dt>Chord charts and tabs</dt><dd>Clear pictures of every shape, with the finger to use.</dd></div>
+      <div><dt>Fretboard</dt><dd>Tap any note on the neck to see its name and hear it.</dd></div>
+      <div><dt>Quizzes</dt><dd>Short rounds on the lessons you’ve finished.</dd></div>
+      <div><dt>Left-handed mode</dt><dd>Turn it on and the pictures and charts switch sides.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band wall" id="guitars"><div class="in">
+  <h2>Ten guitars, ten sounds</h2>
+  <p class="lead">Start with four. Earn the other six by keeping a streak and finishing parts of the course.</p>
+  <ul class="row guitars swipe" id="shelf" tabindex="0" aria-label="The ten guitars"></ul>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <h2>Questions and answers</h2>
+  <p class="lead">Is yours missing? Write to <a href="mailto:riff-support@byteapps.com">riff-support@byteapps.com</a>.</p>
+  <div class="faq">
+    <div><h3>When can I get it?</h3><p>It isn’t in the stores yet. The iPhone and Android apps are being tested, and this page will have the links when they’re out.</p></div>
+    <div><h3>I’ve never held a guitar. Is that okay?</h3><p>Yes. Lesson 1 shows you the parts of the guitar, and lesson 2 how to hold it.</p></div>
+    <div><h3>What do I need?</h3><p>A guitar and a phone. The guitar can be acoustic or electric.</p></div>
+    <div><h3>I already play. Do I start at zero?</h3><p>No. Choose the level that fits you, and skip ahead whenever you like.</p></div>
+    <div><h3>Do I need an account?</h3><p>No, you can learn without one. An account saves your progress and moves it with you to a new phone. It needs no email address.</p></div>
+    <div><h3>Does the tuner record me?</h3><p>No. It works out the note on your phone. The sound isn’t recorded or sent anywhere.</p></div>
+    <div><h3>Are there ads?</h3><p>No, the app has no ads.</p></div>
+    <div><h3>How do I delete my account?</h3><p>In the app, open Profile, then Account, then Delete account. <a href="https://riff-theory-cdefc.web.app/delete-account.html">This page</a> has the steps and what gets deleted.</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="band end"><div class="in">
+  <div class="stage"><img loading="lazy" src="img/stage.webp" width="900" height="886" alt=""><img loading="lazy" src="img/picky-cheer.webp" width="300" height="330" alt="Picky cheering on a small stage"></div>
+  <h2>See you at lesson 1</h2>
+  <p>Riff Theory is coming to iPhone and Android.</p>
+  <footer>
+    <a href="https://riff-theory-cdefc.web.app/privacy.html">Privacy policy</a><a href="https://riff-theory-cdefc.web.app/delete-account.html">Delete your account</a><a href="mailto:riff-support@byteapps.com">riff-support@byteapps.com</a><a href="https://byteapps.com/">ByteApps</a>
+    <p>© 2026 ByteApps LLC. iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC.</p>
+  </footer>
+</div></section>
+
+<script>
+{
+  const $ = id => document.getElementById(id), OPEN = [40, 45, 50, 55, 59, 64], NAMES = ['E', 'A', 'D', 'G', 'B', 'e'];
+  // Shapes and fingers as the app teaches them, thick string first. x: leave it out, 0: open.
+  const CHORDS = {
+    Em: ['022000', '023000', 'E minor', 'Two fingers, side by side. All six strings ring.'],
+    Am: ['x02210', 'x02310', 'A minor', 'Three fingers. Leave out the thickest string.'],
+    C: ['x32010', 'x32010', 'C', 'Three fingers on a slope. Leave out the thickest string.'],
+    G: ['320003', '210003', 'G', 'The two thickest strings and the thinnest one. All six ring.'],
+    D: ['xx0232', 'xx0132', 'D', 'A small triangle on the three thinnest strings. Leave out the two thickest.']
+  };
+  // The first half of a verse of Amazing Grace: one chord a box, three strums each.
+  const SONG = ['G', 'G', 'C', 'G', 'G', 'G', 'D', 'D'], BEAT = .62;
+  let now = 'Em', ctx, out, timers = [], stop = null;
+  const files = {}, X = i => 58 + i * 49, Y = f => 96 + f * 72;
+
+  const draw = () => {
+    const [fr, fi, name, tip] = CHORDS[now], short = now;
+    $('board').innerHTML = `<svg viewBox="0 0 360 420" role="group" aria-label="${name} chord chart, tap a string to hear it">
+      <text x="180" y="38" font-family="Caprasimo,Georgia,serif" font-size="32" fill="#f3cf7f" text-anchor="middle">${short}</text>
+      <rect x="50" y="88" width="261" height="9" rx="2" fill="#f1e6cc"/><rect x="50" y="97" width="261" height="282" fill="#3b2219"/>
+      ${[1, 2, 3, 4].map(f => `<line x1="50" x2="311" y1="${Y(f) - (f === 4 ? 6 : 0)}" y2="${Y(f) - (f === 4 ? 6 : 0)}" stroke="#d9a441" stroke-width="3"/>`).join('')}
+      <circle cx="180" cy="${Y(2.5)}" r="6" fill="#a99c8b"/>
+      ${NAMES.map((n, i) => {
+        const v = fr[i], x = X(i), off = v === 'x';
+        return `<g class="str" data-i="${i}" ${off ? 'aria-hidden="true"' : `role="button" tabindex="0" aria-label="${n === 'e' ? 'Thin E' : n === 'E' ? 'Thick E' : n} string, ${v === '0' ? 'open' : 'fret ' + v}"`}>
+          <rect x="${x - 24}" y="50" width="48" height="362" fill="transparent"/>
+          <line x1="${x}" x2="${x}" y1="90" y2="379" stroke="${off ? '#7d6a55' : '#e9d9b8'}" stroke-width="${4.6 - i * .55}"/>
+          ${v === 'x' ? `<path d="M${x - 7} 66l14 14m0-14l-14 14" stroke="#c9b296" stroke-width="3" stroke-linecap="round"/>` : v === '0' ? `<circle cx="${x}" cy="73" r="8" fill="none" stroke="#f8edd9" stroke-width="3"/>` : `<circle cx="${x}" cy="${Y(+v - .5)}" r="19" fill="#e9b957" stroke="#8a5a1e" stroke-width="2"/><text x="${x}" y="${Y(+v - .5) + 7}" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#2a1905" text-anchor="middle">${fi[i]}</text>`}
+          <text x="${x}" y="404" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#f8edd9" text-anchor="middle">${n}</text></g>`;
+      }).join('')}</svg>`;
+    $('how-to').textContent = `${name}: ${tip[0].toLowerCase()}${tip.slice(1)} The numbers are your fingers: 1 is the pointer.`;
+    for (const b of $('picks').children) b.setAttribute('aria-pressed', b.dataset.c === now);
+  };
+
+  // Nothing loads until the first tap, and then only the notes that are needed.
+  const load = m => files[m] ??= fetch(`sounds/${m}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b));
+  const wake = () => {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createDynamicsCompressor(); out.connect(ctx.destination); }
+    if (ctx.state !== 'running') ctx.resume();
+  };
+  const notes = c => [...CHORDS[c][0]].map((v, i) => v === 'x' ? null : { i, m: OPEN[i] + +v }).filter(Boolean);
+  const pluck = (buf, at, level) => { const s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = level; s.buffer = buf; s.connect(g).connect(out); s.start(at); return s; };
+  const later = (at, f) => timers.push(setTimeout(f, Math.max(0, (at - ctx.currentTime) * 1000)));
+  const ring = i => { const s = $('board').querySelector(`[data-i="${i}"]`); s.classList.remove('on'); s.getBoundingClientRect(); s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 380); };
+  const strum = async (c, at, level = 1.5) => {
+    const ns = notes(c), bufs = await Promise.all(ns.map(n => load(n.m)));
+    at ??= ctx.currentTime + .03;
+    return ns.map((n, k) => { const t = at + k * .045; later(t, () => now === c && ring(n.i)); return pluck(bufs[k], t, level); });
+  };
+  const oops = () => { $('song-now').textContent = 'The sound didn’t load. Check your connection and try again.'; };
+  const halt = () => { stop?.(); stop = null; timers.forEach(clearTimeout); timers = []; $('song').textContent = 'Play half a verse'; $('song-now').textContent = ''; };
+  const pick = c => { now = c; draw(); };
+
+  $('picks').innerHTML = Object.keys(CHORDS).map(c => `<button type="button" data-c="${c}" aria-label="${CHORDS[c][2]}">${c}</button>`).join('');
+  $('picks').addEventListener('click', e => { const c = e.target.closest('button')?.dataset.c; if (c) { halt(); pick(c); wake(); strum(c).catch(oops); } });
+  $('strum').addEventListener('click', () => { halt(); wake(); strum(now).catch(oops); });
+  const string = e => { const i = e.target.closest('.str')?.dataset.i, n = i && notes(now).find(n => n.i === +i); if (!n) return; halt(); wake(); load(n.m).then(b => { pluck(b, ctx.currentTime, 2); ring(n.i); }).catch(oops); };
+  $('board').addEventListener('click', string);
+  $('board').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); string(e); } });
+  $('song').addEventListener('click', async () => {
+    if (stop) return halt();
+    halt(); wake();
+    let off = false; const playing = [];
+    stop = () => { off = true; playing.forEach(s => { try { s.stop(); } catch {} }); };
+    $('song').textContent = 'Stop'; $('song-now').textContent = 'Getting the guitar…';
+    try { await Promise.all(['G', 'C', 'D'].flatMap(notes).map(n => load(n.m))); } catch { if (!off) { halt(); oops(); } return; }
+    if (off) return;
+    const t0 = ctx.currentTime + .15;
+    SONG.forEach((c, b) => {
+      later(t0 + b * 3 * BEAT, () => { pick(c); $('song-now').textContent = `Amazing Grace, box ${b + 1} of ${SONG.length}: ${c}`; });
+      for (let k = 0; k < 3; k++) strum(c, t0 + (b * 3 + k) * BEAT + .01, k ? .8 : 1.3).then(s => off ? s.forEach(x => x.stop()) : playing.push(...s));
+    });
+    later(t0 + SONG.length * 3 * BEAT + 1, () => { stop = null; halt(); $('song-now').textContent = 'That’s half a verse, with just G, C and D. You play all of it in lesson 22.'; });
+  });
+
+  $('shelf').innerHTML = [['campfire', 'Campfire'], ['nylon', 'Nylon'], ['sunburst', 'Sunburst'], ['jazzbox', 'Jazz box'], ['kitty', 'Pink Kitty', '3-day streak'], ['surf', 'Surf', '7-day streak'], ['rainbow', 'Rainbow', '30-day streak'], ['midnight', 'Midnight', 'Rhythm unit'], ['galaxy', 'Galaxy', 'Triads unit'], ['gold', 'Golden', 'Whole course']]
+    .map(([f, n, need]) => `<li><img loading="lazy" src="img/guitar-${f}.webp" width="220" height="550" alt="">${n}<small>${need || 'Yours to start'}</small></li>`).join('');
+  draw();
+}
+</script>
+</body>
+</html>

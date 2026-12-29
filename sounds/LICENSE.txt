@@ -1,0 +1,2 @@
+Nylon guitar notes (MIDI note number .mp3, 40 = low E, 79 = G5) from the FluidR3_GM "acoustic_guitar_nylon" set,
+rendered by github.com/gleitz/midi-js-soundfonts (MIT License). FluidR3_GM soundfont by Frank Wen, MIT License.
